@@ -1,0 +1,20 @@
+{
+  "name": "create-applications-with-the-copilot-cli",
+  "version": "1.0.0",
+  "description": "Node.js CLI Calculator App",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "calculator",
+    "cli",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}
