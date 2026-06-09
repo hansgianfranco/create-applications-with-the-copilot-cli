@@ -8,6 +8,9 @@
  * - Subtraction (-): Subtracts one number from another
  * - Multiplication (*): Multiplies two or more numbers
  * - Division (/): Divides one number by another
+ * - Modulo (%): Returns the remainder of division
+ * - Exponentiation (^): Raises a number to a power
+ * - Square Root (√): Calculates the square root of a number
  */
 
 const Calculator = {
@@ -47,6 +50,41 @@ const Calculator = {
       throw new Error('Cannot divide by zero');
     }
     return a / b;
+  },
+
+  /**
+   * Modulo operation
+   * @param {number} a - First number (dividend)
+   * @param {number} b - Second number (divisor)
+   * @returns {number} Remainder of a divided by b
+   * @throws {Error} If divisor is zero
+   */
+  modulo: (a, b) => {
+    if (b === 0) {
+      throw new Error('Cannot perform modulo with zero');
+    }
+    return a % b;
+  },
+
+  /**
+   * Exponentiation operation
+   * @param {number} base - Base number
+   * @param {number} exponent - Exponent power
+   * @returns {number} Base raised to the exponent
+   */
+  power: (base, exponent) => Math.pow(base, exponent),
+
+  /**
+   * Square root operation
+   * @param {number} n - Number to calculate square root of
+   * @returns {number} Square root of n
+   * @throws {Error} If n is negative
+   */
+  squareRoot: (n) => {
+    if (n < 0) {
+      throw new Error('Cannot calculate square root of negative number');
+    }
+    return Math.sqrt(n);
   }
 };
 
@@ -56,18 +94,24 @@ const Calculator = {
 function main() {
   const args = process.argv.slice(2);
 
-  if (args.length < 3) {
-    console.error('Usage: calculator.js <number1> <operator> <number2>');
-    console.error('Operators: + (add), - (subtract), * (multiply), / (divide)');
+  if (args.length < 2) {
+    console.error('Usage: calculator.js <number1> <operator> [number2]');
+    console.error('Binary operators: + (add), - (subtract), * (multiply), / (divide), % (modulo), ^ (power)');
+    console.error('Unary operators: sqrt (square root)');
     process.exit(1);
   }
 
   const num1 = parseFloat(args[0]);
   const operator = args[1];
-  const num2 = parseFloat(args[2]);
+  const num2 = args.length > 2 ? parseFloat(args[2]) : null;
 
-  if (isNaN(num1) || isNaN(num2)) {
-    console.error('Error: Invalid numbers provided');
+  if (isNaN(num1)) {
+    console.error('Error: Invalid first number provided');
+    process.exit(1);
+  }
+
+  if (num2 !== null && isNaN(num2)) {
+    console.error('Error: Invalid second number provided');
     process.exit(1);
   }
 
@@ -91,13 +135,25 @@ function main() {
       case 'divide':
         result = Calculator.divide(num1, num2);
         break;
+      case '%':
+      case 'modulo':
+        result = Calculator.modulo(num1, num2);
+        break;
+      case '^':
+      case 'power':
+        result = Calculator.power(num1, num2);
+        break;
+      case 'sqrt':
+      case '√':
+        result = Calculator.squareRoot(num1);
+        break;
       default:
         console.error(`Error: Unknown operator '${operator}'`);
-        console.error('Supported operators: +, -, *, /');
+        console.error('Supported operators: +, -, *, /, %, ^, sqrt');
         process.exit(1);
     }
 
-    console.log(`${num1} ${operator} ${num2} = ${result}`);
+    console.log(`${num1} ${operator} ${num2 !== null ? num2 : ''} = ${result}`);
   } catch (error) {
     console.error(`Error: ${error.message}`);
     process.exit(1);
